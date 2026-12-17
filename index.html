@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CashQ adalah aplikasi pencatat keuangan pribadi untuk memantau pemasukan, pengeluaran, dan saldo bulananmu.">
+  <title>Beranda | CashQ</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="beranda">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CashQ, ke beranda">
+        <img src="assets/logo.svg" alt="" width="48" height="48">
+        <span>CashQ</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" aria-current="page">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html">Laporan</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero" aria-labelledby="heroJudul">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill-label">Pencatat Keuangan Pribadi</p>
+          <h1 id="heroJudul">Uangmu ke mana?<br><span class="hl">CashQ yang jawab.</span></h1>
+          <p class="lead">Semua pemasukan dan pengeluaran tersimpan rapi di perangkatmu. Tanpa akun, tanpa ribet, langsung pakai.</p>
+          <div class="hero-cta">
+            <a class="btn btn-light" href="transaksi.html"><svg class="icon"><use href="#i-plus"></use></svg> Catat Transaksi</a>
+            <a class="btn btn-ghost-light" href="laporan.html">Lihat Laporan</a>
+          </div>
+        </div>
+        <aside class="saldo" aria-labelledby="saldoJudul">
+          <img class="saldo-kiu" src="assets/kiu-hero.svg" alt="" width="300" height="265">
+          <div class="saldo-card">
+            <h2 id="saldoJudul">Total Saldo</h2>
+            <p class="saldo-value" id="balanceTotal">Rp 0</p>
+            <p class="saldo-meta"><span id="txCount">0</span> Transaksi tercatat</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="empty-state" id="emptyState" hidden aria-labelledby="emptyJudul">
+        <h2 id="emptyJudul">Belum ada transaksi</h2>
+        <p>Mulai dengan mencatat transaksi pertamamu, atau muat data contoh untuk melihat cara kerja CashQ.</p>
+        <div class="btn-row center">
+          <a class="btn btn-primary" href="transaksi.html">Catat Transaksi Pertama</a>
+          <button class="btn btn-soft" id="seedBtn" type="button">Muat Data Contoh</button>
+        </div>
+      </section>
+
+      <div id="dashContent">
+        <section class="section" aria-labelledby="ringkasanJudul">
+          <h2 id="ringkasanJudul" class="section-title">Ringkasan <small id="monthName"></small></h2>
+          <div class="grid grid-3">
+            <article class="stat stat-income">
+              <span class="stat-icon"><svg class="icon"><use href="#i-up"></use></svg></span>
+              <div><h3>Pemasukan bulan ini</h3><p class="stat-value" id="incomeMonth">Rp 0</p></div>
+            </article>
+            <article class="stat stat-expense">
+              <span class="stat-icon"><svg class="icon"><use href="#i-down"></use></svg></span>
+              <div><h3>Pengeluaran bulan ini</h3><p class="stat-value" id="expenseMonth">Rp 0</p></div>
+            </article>
+            <article class="stat stat-net">
+              <span class="stat-icon"><svg class="icon"><use href="#i-right"></use></svg></span>
+              <div><h3>Selisih bulan ini</h3><p class="stat-value" id="netMonth">Rp 0</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section two-col">
+          <article class="panel" aria-labelledby="terbaruJudul">
+            <div class="panel-head">
+              <h2 id="terbaruJudul">Transaksi Terbaru</h2>
+              <a href="transaksi.html" class="link">Lihat Semua</a>
+            </div>
+            <ul class="tx-list compact" id="recentList"></ul>
+          </article>
+
+          <article class="panel" aria-labelledby="kategoriJudul">
+            <div class="panel-head">
+              <h2 id="kategoriJudul">Pengeluaran Terbesar</h2>
+              <a href="laporan.html" class="link">Detail</a>
+            </div>
+            <ul class="bar-list" id="topCategories"></ul>
+            <p class="muted" id="topEmpty" hidden>Belum ada pengeluaran bulan ini.</p>
+          </article>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="tipsJudul">
+        <h2 id="tipsJudul" class="section-title big">Tips Mengelola Uang</h2>
+        <div class="tips-track" id="tipsTrack" tabindex="0" aria-label="Daftar tips, geser untuk melihat lainnya">
+          <article class="tip">
+            <img src="assets/kiu-tips-1.svg" alt="" width="120" height="120" loading="lazy">
+            <div><h3>Catat setiap hari</h3><p>Biasakan langsung mencatat pemasukan dan pengeluaranmu. Jadi, kamu nggak perlu bingung uangmu habis ke mana.</p></div>
+          </article>
+          <article class="tip">
+            <img src="assets/kiu-tips-2.svg" alt="" width="120" height="120" loading="lazy">
+            <div><h3>Atur uang 50/30/20</h3><p>Bagi penghasilanmu menjadi tiga bagian: 50% untuk kebutuhan, 30% untuk keinginan, dan 20% untuk ditabung.</p></div>
+          </article>
+          <article class="tip">
+            <img src="assets/kiu-tips-3.svg" alt="" width="120" height="120" loading="lazy">
+            <div><h3>Cek laporan tiap bulan</h3><p>Buka halaman Laporan untuk tahu kategori mana yang paling boros, lalu atur ulang kebiasaanmu bulan depan.</p></div>
+          </article>
+        </div>
+        <div class="dots" id="tipsDots" role="group" aria-label="Pilih tips"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand-lg" aria-label="CashQ, ke beranda"><img src="assets/logo.svg" alt="" width="72" height="72"><span>CashQ</span></a>
+        <p>Kelola uangmu, nikmati setiap langkah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html">Laporan</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <section class="footer-contact" aria-labelledby="kontakJudul">
+        <h2 id="kontakJudul">Hubungi Kami</h2>
+        <ul>
+          <li><svg class="icon"><use href="#i-instagram"></use></svg><a href="https://instagram.com/CashQ.id" rel="noopener">CashQ.id</a></li>
+          <li><svg class="icon"><use href="#i-mail"></use></svg><a href="mailto:cashqadmin@gmail.com">cashqadmin@gmail.com</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year">2026</span> CashQ. Proyek Akhir Pemrograman Website.</p>
+        <p class="muted">Data tersimpan lokal di browser kamu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

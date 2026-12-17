@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kenalan dengan CashQ: tujuan aplikasi, pertanyaan umum, formulir saran, tim pengembang, dan pengelolaan data.">
+  <title>Tentang Kami | CashQ</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tentang">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CashQ, ke beranda">
+        <img src="assets/logo.svg" alt="" width="48" height="48">
+        <span>CashQ</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html">Laporan</a></li>
+          <li><a href="tentang.html" aria-current="page">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten" class="page-tinted page-tentang">
+    <section class="about-hero" aria-labelledby="tentangJudul">
+      <span class="blob blob-l" aria-hidden="true"></span>
+      <span class="blob blob-r" aria-hidden="true"></span>
+      <div class="container about-hero-grid">
+        <div class="about-hero-copy">
+          <p class="crumb">Tentang Kami</p>
+          <h1 id="tentangJudul">Kenalan dengan CashQ</h1>
+          <p class="lead"><mark>Aplikasi pencatat</mark> keuangan pribadi yang sederhana, cepat, dan privat.</p>
+        </div>
+        <div class="about-kiu" aria-hidden="true">
+          <span class="circle"></span>
+          <img src="assets/kiu-koin.svg" alt="" width="210" height="210">
+          <span class="bubble">Halo!<br>Aku Kiu!</span>
+          <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="why" aria-labelledby="visiJudul">
+        <h2 id="visiJudul">Mengapa CashQ?</h2>
+        <p>CashQ dibuat agar siapa pun, terutama mahasiswa dan pekerja muda, mudah membangun kebiasaan mencatat uang. Seluruh data disimpan di localStorage browser sehingga tetap privat dan bisa dipakai tanpa koneksi ke server.</p>
+        <div class="why-grid">
+          <article class="why-item">
+            <span class="why-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"></use></svg> Catat pemasukan &amp; pengeluaran</li>
+              <li><svg class="icon"><use href="#i-check"></use></svg> Data tersimpan aman di browser</li>
+            </ul>
+          </article>
+          <article class="why-item">
+            <span class="why-icon"><svg class="icon"><use href="#i-chart"></use></svg></span>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"></use></svg> Cari, saring, dan urutkan riwayat</li>
+              <li><svg class="icon"><use href="#i-check"></use></svg> Ekspor data ke CSV</li>
+            </ul>
+          </article>
+          <article class="why-item">
+            <span class="why-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"></use></svg> Ringkasan saldo bulanan</li>
+              <li><svg class="icon"><use href="#i-check"></use></svg> Laporan dengan grafik</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section two-col equal" aria-label="Pertanyaan umum dan kirim saran">
+        <article class="panel" aria-labelledby="faqJudul">
+          <h2 id="faqJudul">Pertanyaan Umum</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>Di mana data saya disimpan?</summary>
+              <p>Di localStorage browser pada perangkat ini. Data tidak dikirim ke server mana pun.</p>
+            </details>
+            <details class="faq">
+              <summary>Apakah data hilang jika browser ditutup?</summary>
+              <p>Tidak. Data baru hilang jika kamu menghapus data situs atau memakai mode penyamaran.</p>
+            </details>
+            <details class="faq">
+              <summary>Bagaimana cara mencadangkan data?</summary>
+              <p>Gunakan tombol Ekspor CSV di halaman Transaksi atau di bagian Kelola Data di bawah.</p>
+            </details>
+            <details class="faq">
+              <summary>Bisakah dipakai di beberapa perangkat?</summary>
+              <p>Belum. Karena data bersifat lokal, tiap perangkat memiliki catatan sendiri.</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="saranJudul">
+          <h2 id="saranJudul">Kirim Saran</h2>
+          <form id="feedbackForm" novalidate>
+            <div class="field">
+              <label for="fbName">Nama</label>
+              <input type="text" id="fbName" maxlength="40" autocomplete="name" placeholder="Nama kamu">
+              <small class="error" role="alert"></small>
+            </div>
+            <div class="field">
+              <label for="fbEmail">Email</label>
+              <input type="email" id="fbEmail" autocomplete="email" placeholder="nama@email.com">
+              <small class="error" role="alert"></small>
+            </div>
+            <div class="field">
+              <label for="fbMessage">Pesan</label>
+              <textarea id="fbMessage" rows="4" maxlength="300" placeholder="Tulis saran atau masukanmu"></textarea>
+              <small class="counter"><span id="fbCount">0</span>/300</small>
+              <small class="error" role="alert"></small>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim</button>
+            <p class="form-success" id="fbSuccess" role="status" hidden></p>
+          </form>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="timJudul">
+        <h2 id="timJudul" class="section-title">Tim Pengembang</h2>
+        <div class="grid grid-4">
+          <article class="member">
+            <div class="avatar" aria-hidden="true">A</div>
+            <h3>Aisyah Anggraini Mahmud</h3>
+            <p>NIM 413424047</p>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">N</div>
+            <h3>Nabila Shafwatun Nisa Djawali</h3>
+            <p>NIM 413424030</p>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">M</div>
+            <h3>Moh. Rizky Dwy Putra</h3>
+            <p>NIM 413424038</p>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">S</div>
+            <h3>Siti Syarifa S. Kadir</h3>
+            <p>NIM 413424056</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="dataJudul">
+        <article class="panel">
+          <h2 id="dataJudul">Kelola Data</h2>
+          <p class="data-info">Data saat ini: <strong id="dataInfo">0 transaksi</strong>.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="seedBtn2">Tambah Data Contoh</button>
+            <button type="button" class="btn btn-soft" id="exportBtn2">Ekspor CSV</button>
+            <button type="button" class="btn btn-warn" id="resetBtn">Hapus Semua Data</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand-lg" aria-label="CashQ, ke beranda"><img src="assets/logo.svg" alt="" width="72" height="72"><span>CashQ</span></a>
+        <p>Kelola uangmu, nikmati setiap langkah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html">Laporan</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <section class="footer-contact" aria-labelledby="kontakJudul">
+        <h2 id="kontakJudul">Hubungi Kami</h2>
+        <ul>
+          <li><svg class="icon"><use href="#i-instagram"></use></svg><a href="https://instagram.com/CashQ.id" rel="noopener">CashQ.id</a></li>
+          <li><svg class="icon"><use href="#i-mail"></use></svg><a href="mailto:cashqadmin@gmail.com">cashqadmin@gmail.com</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year">2026</span> CashQ. Proyek Akhir Pemrograman Website.</p>
+        <p class="muted">Data tersimpan lokal di browser kamu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

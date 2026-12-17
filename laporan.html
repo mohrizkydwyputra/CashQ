@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laporan keuangan bulanan CashQ: ringkasan pemasukan, pengeluaran, komposisi kategori, dan tren enam bulan.">
+  <title>Laporan | CashQ</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="laporan">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CashQ, ke beranda">
+        <img src="assets/logo.svg" alt="" width="48" height="48">
+        <span>CashQ</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html" aria-current="page">Laporan</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten" class="page-tinted page-laporan">
+    <span class="deco deco-a" aria-hidden="true"></span>
+    <span class="deco deco-b" aria-hidden="true"></span>
+    <span class="deco deco-c" aria-hidden="true"></span>
+    <div class="container">
+      <header class="page-head laporan-head">
+        <div class="laporan-title">
+          <h1>Laporan <span class="spark" aria-hidden="true"></span></h1>
+          <p>Pantau kondisi keuanganmu dengan mudah!</p>
+        </div>
+        <div class="head-tools">
+          <div class="select-pill">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+            <label for="reportMonth" class="sr-only">Pilih bulan laporan</label>
+            <select id="reportMonth"></select>
+            <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </div>
+          <button type="button" class="btn btn-soft" id="downloadBtn"><svg class="icon"><use href="#i-download"></use></svg> Unduh</button>
+        </div>
+        <img class="laporan-kiu" src="assets/kiu-koin.svg" alt="" width="150" height="150" aria-hidden="true">
+      </header>
+
+      <section class="section tight" aria-labelledby="sumJudul">
+        <h2 id="sumJudul" class="sr-only">Ringkasan bulan terpilih</h2>
+        <div class="grid grid-4">
+          <article class="rstat rstat-income">
+            <span class="rstat-icon"><svg class="icon"><use href="#i-coins"></use></svg></span>
+            <div><h3>Pemasukan</h3><p class="rstat-value" id="rIncome">0</p><p class="trend" id="tIncome"></p></div>
+          </article>
+          <article class="rstat rstat-expense">
+            <span class="rstat-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span>
+            <div><h3>Pengeluaran</h3><p class="rstat-value" id="rExpense">0</p><p class="trend" id="tExpense"></p></div>
+          </article>
+          <article class="rstat rstat-net">
+            <span class="rstat-icon"><svg class="icon"><use href="#i-piggy"></use></svg></span>
+            <div><h3>Selisih</h3><p class="rstat-value" id="rNet">0</p><p class="trend" id="tNet"></p></div>
+          </article>
+          <article class="rstat rstat-rate">
+            <span class="rstat-icon"><svg class="icon"><use href="#i-percent"></use></svg></span>
+            <div><h3>Rasio Tabungan</h3><p class="rstat-value" id="rRate">0%</p><p class="trend" id="tRate"></p></div>
+          </article>
+        </div>
+
+        <aside class="tips-banner" aria-live="polite">
+          <span class="tips-icon"><svg class="icon"><use href="#i-bulb"></use></svg></span>
+          <div><strong>Tips Keuangan!</strong><p id="insight"></p></div>
+        </aside>
+      </section>
+
+      <section class="section two-col equal">
+        <article class="panel" aria-labelledby="komposisiJudul">
+          <h2 id="komposisiJudul" class="with-icon"><svg class="icon"><use href="#i-pie"></use></svg> Komposisi Pengeluaran</h2>
+          <div class="donut-wrap">
+            <div class="donut" id="donut" role="img" aria-label="Diagram donat komposisi pengeluaran per kategori">
+              <div class="donut-hole"><span>Total</span><strong id="donutTotal">Rp 0</strong></div>
+            </div>
+            <ul class="legend" id="donutLegend"></ul>
+          </div>
+          <p class="muted" id="donutEmpty" hidden>Belum ada pengeluaran pada bulan ini.</p>
+        </article>
+
+        <article class="panel" aria-labelledby="trenJudul">
+          <h2 id="trenJudul" class="with-icon"><svg class="icon"><use href="#i-trend"></use></svg> Tren 6 Bulan</h2>
+          <div class="chart-legend" role="group" aria-label="Pilih data yang ditampilkan">
+            <button type="button" class="legend-btn active" data-series="income" aria-pressed="true"><i class="dot income"></i> Pemasukan</button>
+            <button type="button" class="legend-btn active" data-series="expense" aria-pressed="true"><i class="dot expense"></i> Pengeluaran</button>
+          </div>
+          <div class="line-chart" id="lineChart">
+            <div class="chart-tip" id="chartTip" role="status" hidden></div>
+          </div>
+          <p class="chart-hint">Arahkan kursor atau sentuh grafik untuk melihat nilai tiap bulan. Klik nama di atas untuk menyembunyikan garis.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand-lg" aria-label="CashQ, ke beranda"><img src="assets/logo.svg" alt="" width="72" height="72"><span>CashQ</span></a>
+        <p>Kelola uangmu, nikmati setiap langkah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="laporan.html">Laporan</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+      <section class="footer-contact" aria-labelledby="kontakJudul">
+        <h2 id="kontakJudul">Hubungi Kami</h2>
+        <ul>
+          <li><svg class="icon"><use href="#i-instagram"></use></svg><a href="https://instagram.com/CashQ.id" rel="noopener">CashQ.id</a></li>
+          <li><svg class="icon"><use href="#i-mail"></use></svg><a href="mailto:cashqadmin@gmail.com">cashqadmin@gmail.com</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year">2026</span> CashQ. Proyek Akhir Pemrograman Website.</p>
+        <p class="muted">Data tersimpan lokal di browser kamu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
